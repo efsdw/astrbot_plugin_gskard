@@ -1,0 +1,19 @@
+give @s blaze_powder[item_name={italic:false,text: "质能转化",color:"white",bold:1b},lore=[\
+{text: "放在背包最右侧一列佩戴",color:"gray",italic:false},\
+{text: "",color:"gray",italic:false},\
+{text: "佩戴时：",color:"gray",italic:false},\
+{text: "每当你潜行并扔出任何物品时:",color:"gold",italic:false},\
+{text: "  扔出的物品将被出售 被出售的物品将被销毁 且",color:"yellow",italic:false},\
+{text: "  若在你方回合 则你获得等同于其售价的K点",color:"yellow",italic:false},\
+{text: "  若非你方回合 则你获得等同于其售价的经验",color:"yellow",italic:false},\
+{text: "",color:"gold",bold:1b,italic:false},\
+{text: "[出售]",color:"gold",bold:1b,italic:false},\
+{text: "大多数物品都可被出售",color:"aqua",italic:false},\
+{text: "未标价的物品 售价默认为1K/1级",color:"aqua",italic:false},\
+{text: "已标价的物品 则其标价即为其售价 且每种物品一般标价固定",color:"aqua",italic:false},\
+{text: "一般地 越稀有的物品售价越高",color:"green",italic:false},\
+{text: "例如全部神器售价均为100K/100级",color:"green",italic:false},\
+{text: "也可使用/trigger Check_Price 查询手中物品标价",color:"green",italic:false},\
+{text: "",color:"gold",bold:1b,italic:false},\
+{text: "*本物品不可出售*",color:"gray",italic:false},\
+{text: "*若本物品与变废为宝同时被佩戴 则变废为宝优先生效*",color:"gray",italic:1b}],max_stack_size=1,custom_data={kards:"质能转化",cant_sold:1b,sell_price:0}]

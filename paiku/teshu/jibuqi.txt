@@ -1,0 +1,9 @@
+#给予计步器
+give @s minecraft:clock[item_name={italic:false,text: "计步器",color:"gold"},lore=[\
+[{text: "特殊道具",color:"gray",italic:false}],\
+[{text: "",color:"gray",italic:false}],\
+[{text: "放在主手时：",color:"gray",italic:false}],\
+[{text: " 显示你本回合内的移动距离",color:"aqua",italic:false}],\
+[{text: " 同时 显示你当前的移动步数排名",color:"aqua",italic:false}],\
+[{text: " 并提示你是否处于半数总人数的名次以下",color:"aqua",italic:false}],\
+],max_stack_size=1,custom_data={kards:'计步器'}]
