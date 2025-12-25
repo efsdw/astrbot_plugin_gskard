@@ -27,12 +27,41 @@ class GSkard(Star):
     async def initialize(self):
         """可选择实现异步的插件初始化方法，当实例化该插件类之后会自动调用该方法。"""
 
-    # 注册指令的装饰器。指令名为 helloworld。注册成功后，发送 `/helloworld` 就会触发这个指令，并回复 `你好, {user_name}!`
+    #注册一般抽牌命令
     @filter.command("抽牌")
     async def roll_a_kard(self, event: AstrMessageEvent):
         """抽取一张随机GSkard内的卡牌""" 
 
         got_kard = rollKard.roll_kard()
+        #列表第一项为[0]为卡牌名称，后续为卡牌介绍的list
+        #列表第二项为卡牌类型图片位置
+        kard_lore = ""
+        for i in range(1,got_kard[0].__len__()):
+            kard_lore += got_kard[0][i]
+
+        message_text = "你抽到了: " + got_kard[0][0] + "\n" + kard_lore
+        
+        chain = [
+            Comp.Image.fromFileSystem(got_kard[1]),
+            Comp.At(qq=event.get_sender_id()),
+            Comp.Plain(message_text)
+        ]
+
+        logger.info(chain)
+        yield event.chain_result(chain)
+    
+    #注册指定抽牌命令
+    @filter.command("抽指定牌")
+    async def roll_typely_kard(self, event: AstrMessageEvent, str_type: str):
+        """抽取一张指定类型的随机GSkard内的卡牌""" 
+
+        kard_type = rollKard.read_kard_type(str_type)
+
+        if(kard_type):
+            got_kard = rollKard.roll_typely_kard(kard_type)
+        else:
+            got_kard = rollKard.roll_kard()
+
         #列表第一项为[0]为卡牌名称，后续为卡牌介绍的list
         #列表第二项为卡牌类型图片位置
         kard_lore = ""
@@ -616,3 +645,37 @@ class rollKard:
         result.append(readFile.getKardPicPath(kard_type))
 
         return result
+
+    @staticmethod
+    def roll_typely_kard(roll_type, buffs=Buff(0)) -> list[list]:
+        kard_type = roll_type
+        kard_name = rollKard.roll_kard_with_type(kard_type,buffs)
+
+        result = list()
+
+        result.append(readFile.getKard(kard_type,kard_name))
+        result.append(readFile.getKardPicPath(kard_type))
+
+        return result
+    
+    @staticmethod
+    def read_kard_type(str_type):
+
+        if("基本" in str_type):
+            return jiben
+        if("军团" in str_type):
+            return juntuan
+        if("法术" in str_type):
+            return fashu
+        if("装备" in str_type):
+            return zhuangbei
+        if("图腾" in str_type):
+            return tuteng
+        if("诅咒" in str_type):
+            return zuzhou
+        if("陷阱" in str_type):
+            return xianjing
+        if("神迹" in str_type):
+            return shenji
+        return None
+    
