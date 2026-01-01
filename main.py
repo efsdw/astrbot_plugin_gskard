@@ -14,6 +14,8 @@ shenji = "shenji"
 zuzhou = "zuzhou"
 xianjing = "xianjing"
 
+all_kard_types=[jiben,juntuan,zhuangbei,tuteng,fashu,shenji,zuzhou,xianjing]
+
 class Buff:
     jinzijuepercent = 0
     def __init__(self,percent_jinzijue=0):
@@ -78,6 +80,35 @@ class GSkard(Star):
 
         logger.info(chain)
         yield event.chain_result(chain)
+    
+    #注册查看牌库
+    @filter.command("查看牌库")
+    async def check_paiku(self, event: AstrMessageEvent, type: str, name: str):
+        """查看牌库内指定卡牌的介绍""" 
+
+        #创建列表
+        got_kard = list()
+
+        #介绍和图片加入
+        got_kard.append(readFile.getKard(type, name))
+        got_kard.append(readFile.getKardPicPath(type))
+
+        #列表第一项为[0]为卡牌名称，后续为卡牌介绍的list
+        #列表第二项为卡牌类型图片位置
+        kard_lore = ""
+        for i in range(1,got_kard[0].__len__()):
+            kard_lore += got_kard[0][i]
+
+        message_text = "你抽到了: " + got_kard[0][0] + "\n" + kard_lore
+        
+        chain = [
+            Comp.Image.fromFileSystem(got_kard[1]),
+            Comp.At(qq=event.get_sender_id()),
+            Comp.Plain(message_text)
+        ]
+
+        logger.info(chain)
+        yield event.chain_result(chain)
 
     async def terminate(self):
         """可选择实现异步的插件销毁方法，当插件被卸载/停用时会调用。"""
@@ -87,15 +118,21 @@ class readFile:
     def getKard(kardType, kardName) -> list[str]:
         result = list[str]()
         path = get_astrbot_plugin_path() + "//astrbot_plugin_gskard//paiku//" + kardType + "//" + kardName +".txt"
-        with open(path, 'r',encoding="utf-8") as f:
-            line = f.readline()  # 读取一行
-            while line:
-                result.append(line)
-                line = f.readline()
-        return result
+        try:
+            with open(path, 'r',encoding="utf-8") as f:
+                line = f.readline()  # 读取一行
+                while line:
+                    result.append(line)
+                    line = f.readline()
+            return result
+        except:
+            return ["你所查看的物品为滚木!"]
     @staticmethod
     def getKardPicPath(kardType) -> str:
-        path = get_astrbot_plugin_path() + "//astrbot_plugin_gskard//paiku//pics//" + kardType + ".png"
+        if(kardType in all_kard_types):
+            path = get_astrbot_plugin_path() + "//astrbot_plugin_gskard//paiku//pics//" + kardType + ".png"
+        else:
+            path = get_astrbot_plugin_path() + "//astrbot_plugin_gskard//paiku//pics//gunmu.png"
         return path
 
 class rollKard:
