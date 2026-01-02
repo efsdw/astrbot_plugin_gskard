@@ -4,6 +4,7 @@ from astrbot.api import logger
 from astrbot.core.utils.astrbot_path import get_astrbot_plugin_path
 from random import randint
 import astrbot.api.message_components as Comp
+from astrbot.api import AstrBotConfig
 
 jiben = "jiben"
 juntuan = "juntuan"
@@ -23,11 +24,29 @@ class Buff:
 
 @register("搞牌...启动!", "efsdw", "一个模拟GSkard抽牌系统的插件", "v1.0.0")
 class GSkard(Star):
-    def __init__(self, context: Context):
+    def __init__(self, context: Context, config: AstrBotConfig):
         super().__init__(context)
+
+        #定义配置文件
+        self.config = config
+        self.baned_group = config["cant_use_this_plugin"]
+
 
     async def initialize(self):
         """可选择实现异步的插件初始化方法，当实例化该插件类之后会自动调用该方法。"""
+
+    #禁用该插件的群聊
+    @filter.event_message_type(filter.EventMessageType.GROUP_MESSAGE)
+    @filter.on_decorating_result()
+    async def check_baned_group(self, event: AstrMessageEvent):
+        group_id = event.get_group_id()
+
+        if group_id:
+            if(group_id in self.baned_group):
+                yield event.plain_result("很遗憾地通知您\n该群聊禁用了搞牌插件.\n请加入搞牌群聊使用该插件: 1011598093")
+                event.stop_event()
+        else:
+            return
 
     #注册一般抽牌命令
     @filter.command("抽牌")

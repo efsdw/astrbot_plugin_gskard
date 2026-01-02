@@ -1,0 +1,8 @@
+{
+    "cant_use_this_plugin": {
+        "type": "list",
+        "description": "哪些群聊被禁止使用该插件",
+        "default": [],
+        "hint": "加入该列表的QQ群使用插件将被引导至搞牌群"
+    }
+}
